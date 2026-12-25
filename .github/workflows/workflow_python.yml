@@ -103,4 +103,24 @@ jobs:
         with:
           path: allure-report
 
+  deploy:
 
+    needs: tests
+
+    if: ${{ !cancelled() && needs.tests.outputs.pages_uploaded == 'success' }}
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy Allure Report
+        id: deployment
+        uses: actions/deploy-pages@v4
