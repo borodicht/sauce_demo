@@ -6,6 +6,28 @@ on:
   pull_request:
     branches: [ "master" ]
 
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Выберите браузер для запуска тестов'
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - edge
+        default: chrome
+        required: true
+
+      markers:
+        description: 'Выберите группы тестов для запуска'
+        type: choice
+        options:
+          - smoke
+          - regression
+          - all
+        default: all
+        required: true
+
 permissions:
   contents: read
 
